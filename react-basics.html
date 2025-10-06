@@ -1,0 +1,90 @@
+<!-- use a modern version of HTML -->
+<!DOCTYPE html> 
+<!--<HTML> = represents a website-->
+<html>
+  <head>
+    <title>React Basics</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <script src="react-basics.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+
+    <!-- control version of react -->
+    <!-- 1. React = shared features -->
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+
+    <!-- 2. ReactDOM = features specific to website -->
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <!-- 3. Babel = allows us to use JSX syntax -->
+    <!-- Babel = JavaScript compiler, translates other languages into JavaScript -->
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+        const button = <button>Click Me!</button>;
+        const paragraph = <p>paragraph of text</p>;
+        const button1a = <button>Good Job!</button>
+        const paragraph1b = <p>My name is Hanh</p>;
+        const div1c = (
+            <div>
+                <p>Cotton socks</p>
+                <p>Price: $10</p>
+                <button>Add to cart</button>
+            </div>
+        );
+        // const productCost = <p>Product cost: ${10 + 8*2}</p>;
+        const productCost = 10 + 8*2;
+        console.log(productCost);
+        const shippingcost = 5;
+        const day = dayjs().format('MMMM D');
+        const day1h = <p>Today is {day}</p>;
+        const day1i = <p>Current time: {dayjs().format('HH:mm:ss')}</p>;
+
+
+        const div1f = (
+            <div>
+                <p>Product cost: ${productCost}</p>
+                <p>Shipping cost: ${shippingcost}</p>
+                <p>Total cost: ${productCost + shippingcost}</p>
+                <button>Place your order</button>
+            </div>
+        );
+
+        
+        // <div> = a container element
+        // can contain other HTML elements
+        const div = (
+            <div>
+                <button>Click Me!</button>
+                <p>paragraph of text {2+2}</p>
+            </div>
+        );
+
+        // sets up react
+        // document.querySelector(): get HTML element from website and put it into javaScript
+        // DOM = Document Object Model
+        // document object: combined HTML + JavaScript
+        // .querySelector(): get HTML element from website and put it into javaScript
+        // allow javascript modify HTML element
+        const container = document.querySelector('.js-container');
+
+        // ReactDOM.createRoot(): setup react inside the container
+        // .render(): display somthing inside the container
+        ReactDOM.createRoot(container).render();
+
+        const root = ReactDOM.createRoot(container);
+        root.render(day1i);
+
+        setInterval(() => {
+            const day1i = <p>Current time: {dayjs().format('HH:mm:ss')}</p>;
+            root.render(day1i);
+        }, 1000);
+            
+    </script>
+
+
+
+  </body>
+</html>
