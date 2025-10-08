@@ -47,8 +47,25 @@ HTML code = creates a website
 
 # JSX = Javascript XML
 = same as Javascriot, but we can write HTML directly in our javascript code
+- all elements need a closing tag
 
 # problem with JSX
 - web browser doesn't understand JSX
 - need to translate jsx into javascript
 
+# lesson 2: Components, Props, Start the Chatbot Project
+- component = a piece of the website
+- the component name must start with a caoital letter
+- PascalCase = each word starts with a capital letter
+
+# self-closing element
+<input /> shortcut for <input></input>
+
+# fragment
+<></>
+- group elements together, without creating an extra <div>
+
+# guard operator && (and)
+const result = val1 && cal2
+- if val1 is true, the result will be val2
+- use && as an if-statement in our JSX
