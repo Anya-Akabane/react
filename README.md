@@ -69,3 +69,17 @@ HTML code = creates a website
 const result = val1 && cal2
 - if val1 is true, the result will be val2
 - use && as an if-statement in our JSX
+
+# event handlers
+= run a function when we interact with the website
+
+# state
+= data that is connected to the HTML
+- when update this data, it will update the HTML
+= save data that changes over time
+
+# onChange 
+= runs a function when we change the text inside an <input>
+
+# spreed operator (...)
+= takes the values in an array, and copies them into new array

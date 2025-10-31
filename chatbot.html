@@ -1,6 +1,4 @@
-<!-- use a modern version of HTML -->
 <!DOCTYPE html> 
-<!--<HTML> = represents a website-->
 <html>
   <head>
     <title>Chatbot</title>
@@ -19,22 +17,63 @@
     <!-- 2. ReactDOM = features specific to website -->
     <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
 
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+
     <!-- 3. Babel = allows us to use JSX syntax -->
     <!-- Babel = JavaScript compiler, translates other languages into JavaScript -->
     <script src="https://unpkg.com/supersimpledev/babel.js"></script>
     <script type="text/babel">
-        function ChatInput() {
+        function ChatInput({chatMessages, setChatMessages}) {
+            const [inputText, setInputText] = React.useState('');
+
+            function saveInputText (event){
+                // gives us the elemt that we're typing in
+                setInputText(event.target.value);
+            }
+
+            function sendMessage(){
+                const newChatMessages = [
+                    ...chatMessages,
+                    {
+                        message: inputText,
+                        sender: 'user',
+                        id: crypto.randomUUID()
+                    }
+                
+                ]
+
+                setChatMessages(newChatMessages);
+
+
+                const response = Chatbot.getResponse(inputText);
+                setChatMessages([
+                    ...newChatMessages,
+                    {
+                        message: response,
+                        sender: 'robot',
+                        id: crypto.randomUUID()
+                    }
+                ]);
+
+                setInputText('');
+            }
+
             return (
                 <>
                     <input 
                         placeholder="Send a message to Chatbot" 
                         size="30"
+                        onChange = {saveInputText}
+                        value={inputText}
                     />
 
-                    <button>send</button>
+                    <button
+                        onClick={sendMessage}
+                    >send</button>
                 </>
             );
         }
+
         // props = properties
         function ChatMessage({message, sender}) {
             // const message = props.message;
@@ -68,29 +107,79 @@
             );
         }
 
+        function ChatMessages({chatMessages}){
+   
+            // array destructuring
+            // const [chatMessages, setChatMessages] = array;
+            // const chatMessages = array[0];
+            // const setChatMessages = array[1];
+
+            
+            
+            // .map() = goes through each value, runs the function, and converts it into a new value
+            // key = helps React track changes in the array
+            /*const chatMessageComponent = chatMessage.map((chatMessage) => {
+                return (
+                    <ChatMessage 
+                        message = {chatMessage.message}
+                        sender = {chatMessage.sender}
+                    />
+                );
+            });
+            */
+
+            // Spread Operator (...) = takes the value in an array, and copies them into a new array
+
+            return (
+            <>
+                {chatMessages.map((chatMessage) => {
+                    return (
+                        <ChatMessage 
+                            message = {chatMessage.message}
+                            sender = {chatMessage.sender}
+                            key = {chatMessage.id}
+                        />
+                    );
+                })}
+            </>
+            );
+
+        }
+
+
         function App(){
+            const [chatMessages, setChatMessages] = React.useState(
+            [{
+                message: 'Hello Chatbot', 
+                sender: 'user',
+                id: 'id1'
+            },{
+                message: 'Hello! How can I help you?',
+                sender: 'robot',
+                id: 'id2'
+            },{
+                message: 'can you get me today date?',
+                sender: 'user',
+                id: 'id3'
+            },{
+                message: 'Today is October 6',
+                sender: 'robot',
+                id: 'id4'
+            }]);
+
             return (
                 <>
                 {/* <ChatInput /> */}
                 {/* <ChatInput></ChatInput> */}
-                <ChatInput />
-                <ChatMessage 
-                    message="Hello Chatbot" 
-                    sender="user"
+                <ChatInput 
+                    chatMessages = {chatMessages}
+                    setChatMessages = {setChatMessages}
                 />
-                <ChatMessage 
-                    message="Hello! How can I help you?" 
-                    sender="robot"
-                />
-                <ChatMessage 
-                    message="can you get me today date?" 
-                    sender="user"
-                />
-                <ChatMessage 
-                    message="Today is October 6" 
-                    sender="robot"
-                />
+                <ChatMessages 
+                    chatMessages = {chatMessages}
 
+                />
+                
                 </>
             );
         }
